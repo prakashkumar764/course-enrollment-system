@@ -8,6 +8,8 @@ import { ProfileModule } from './profile/profile.module';
 import { CourseModule } from './course/course.module';
 import { CategoryModule } from './category/category.module';
 import { EnrollmentModule } from './enrollment/enrollment.module';
+import { TransactionModule } from './transaction/transaction.module';
+import { RedisModule } from './redis/redis.module';
 
 @Module({
   imports: [
@@ -26,11 +28,13 @@ import { EnrollmentModule } from './enrollment/enrollment.module';
         logging: process.env.TYPEORM_LOGGING === 'true',
       }),
     }),
+    RedisModule.register(),
     UserModule,
     ProfileModule,
     CourseModule,
     CategoryModule,
     EnrollmentModule,
+    TransactionModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -30,4 +30,9 @@ export class CourseRepository {
   remove(course: Course) {
     return this.repo.remove(course);
   }
+
+  async update(id: number, dto: Partial<Course>) {
+    await this.repo.update(id, dto);
+    return this.findOne(id);
+  }
 }

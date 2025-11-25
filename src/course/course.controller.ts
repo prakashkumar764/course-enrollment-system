@@ -94,4 +94,32 @@ export class CourseController {
   remove(@Param('id') id: string) {
     return this.courseService.remove(+id);
   }
+
+  @Get(':id/cached')
+  @ApiOperation({ summary: 'Get course by ID (cached)' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiResponse({
+    status: 200,
+    description: 'Course fetched successfully (cached)',
+  })
+  @ApiResponse({ status: 404, description: 'Course not found' })
+  getCourseCached(@Param('id') id: string) {
+    return this.courseService.getCourse(+id);
+  }
+
+  @Patch(':id/cache-only')
+  @ApiOperation({ summary: 'Update course and return cached value' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiBody({
+    description: 'Course update payload',
+    type: UpdateCourseDto,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Course updated and cached value returned',
+  })
+  @ApiResponse({ status: 404, description: 'Course not found' })
+  updateCourseWithCache(@Param('id') id: string, @Body() dto: UpdateCourseDto) {
+    return this.courseService.updateCourse(+id, dto);
+  }
 }
